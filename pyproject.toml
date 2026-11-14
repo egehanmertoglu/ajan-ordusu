@@ -1,0 +1,21 @@
+[project]
+name = "ajan-ordusu"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "borsapy>=0.11.0",
+    "pandas>=3.1.1",
+    "plotly>=7.1.0",
+    "pyyaml>=6.0.3",
+    "smartmoneyconcepts>=0.0.27",
+    "yfinance>=1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

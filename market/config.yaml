@@ -1,0 +1,26 @@
+# shortcut: tüm eşikler ilk aday değerler, optimize EDİLMEDİ; değiştirmeden önce backtest et
+symbols:
+  bist: [THYAO, ASELS, EFOR, AAGYO, BASGZ, BLUME, FONET, METRO, PSDTC, TGSAS, MPARK, CCOLA, KPEKS, NETGL, FORTE, ISVEA, TEKTU, SODSN]
+  nasdaq: [QQQ, NVDA]
+intervals:            # zaman dilimi: period (borsapy: bar sayısı, yfinance: takvim)
+  1d: 2y
+  4h: 2y
+smc:
+  swing_length: 5     # bar, adaylar [3, 5, 10]
+  rr: 2.0             # hedef = rr * risk, adaylar [1.5, 2, 3]
+chart:
+  bars: 250           # grafikte gösterilen son bar sayısı = fib arama penceresi
+  fib: [0, 0.236, 0.382, 0.5, 0.618, 0.705, 0.786, 0.886, 1]  # örnek görsellerden okundu, teyit et
+scan:                 # python -m market scan: fib taraması (sadece fiyat), aralıktakilere backtest
+  list: tarama/liste.txt
+  market: bist
+  fib_min: 0.786
+  fib_max: 1.0
+  workers: 6
+costs_bps:            # tek yön komisyon+kayma varsayımı
+  bist: 10
+  nasdaq: 3
+risk:
+  equity: 100000
+  per_trade: 0.01     # işlem başı max %1 (sert limit, risk.py)
+  daily_max_loss: 0.03

@@ -1,0 +1,22 @@
+.venv/
+venv/
+.claude/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+node_modules/
+build/
+dist/
+
+# private / heavy: kept local only
+CLAUDE.md
+arastirma/
+market/baba.py
+data/
+tarama/
+logs/
+izleme/
+reports/
+fibonacci örnekleri/
